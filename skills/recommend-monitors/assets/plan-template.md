@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-{One or two lines: what this plan covers and what it does not.}
+{One or two lines: what this plan covers and what it does not. If they have not agreed a plan, say which one we recommend and that they have not chosen yet.}
 
 ## 2. Monitors
 
@@ -30,6 +30,7 @@
 - [ ] A robot check running for each essential task (premium and 24x7)
 - [ ] Heartbeat pings in every scheduled job (priority and above)
 - [ ] Error tracking installed, personal data scrubbed
+- [ ] Backup job watched, copy fresh, and a restore tested
 - [ ] Tested rollback and a linked runbook
 - [ ] Contact groups, phone numbers and Slack channel set up
 
