@@ -29,16 +29,7 @@ Not for: building dashboards or log pipelines, responding to a live incident, wr
 4. **Assign priorities** with the rules below.
 5. **Write the plan** in the output format. When the client will read it, also write the deck in the same pass. Then stop and wait for approval. Do not create monitors.
 
-If the plan is unknown, do not invent one they already bought. Recommend exactly one plan (see below) and still list the full set, tagging every monitor with the lowest plan that includes it (`min_plan`), so they can cut down to what they buy.
-
-## Which plan to recommend
-
-When they have not agreed a plan, recommend exactly one. Write it as a recommendation. They have not chosen it until they say so.
-
-- Show every plan on sla.revido.co, with the recommendation marked on that plan. Do not lead with the most expensive one.
-- People use it on weekdays, in office hours, and nobody signs in in the middle of the night: **Priority**. Say they can move to Premium if an evening or a weekend starts to cost them customers.
-- Evenings or weekends matter, but not the middle of the night: **Premium**.
-- People use it across time zones, including the middle of the night: **24x7**. Someone still being around after the office closes does not make it 24x7.
+If the plan is unknown, do not guess. Recommend the full set and tag every monitor with the lowest plan that includes it (`min_plan`), so the reader can cut down to what was bought.
 
 ## Checks
 
@@ -58,22 +49,19 @@ Never present a check as part of a plan that doesn't include it. If it would cle
 
 Priority is impact times workaround.
 
-- **P0:** the platform is unreachable or unsafe. That is sign-in, sign-out and the APIs, a task that cannot be finished later, or any security or data problem.
-- **P1:** a major feature is broken. Work that is most of what the client does stays here when a failure can be finished later.
-- **P2:** the app is degraded, or a secondary feature is broken and a workaround exists.
+- **P0:** the platform is down, an essential task is blocked, or there is any security or data problem.
+- **P1:** a major feature is broken and there is no workaround.
+- **P2:** a feature is broken but a workaround exists, or the app is degraded.
 - **P3:** cosmetic or informational.
 
 Rules:
 
-- Every essential task has a monitor. It is P0 only when there is no way to finish the work later. On premium and 24x7 that monitor is a `flow`; on lower plans it is the closest `uptime`, `health` or `content` check. Signing in, and an irreversible task such as placing an order or taking a payment, stay P0.
-- A feature the client stresses is not P0 by itself. If the work can be done later, watch it at P1.
+- Every essential task has at least one P0 monitor: a `flow` on premium and 24x7, the closest `uptime`, `health` or `content` check on lower plans.
 - More than about 4 P0 monitors per project means something is mis-ranked. Justify each one or lower it.
 - `error_rate` defaults to P1.
 - `ssl` and `domain` are P2 at 14 days left and P1 at 3 days.
 - A `heartbeat` for a job users depend on the same day is P1. A nightly or weekly job is P2.
 - Marketing-site content checks are P3.
-- Backups are part of the plan, in the summary and the table. Show three things: the backup job succeeded (a `heartbeat`, pinged on success), the copy is fresh, and a restore has been tested (a dev task and a readiness item).
-- Contracts and finance stay inside the checks that already cover that data. Add the detail there. Do not open a new P0 because money was mentioned.
 
 Paging by plan (contact group `p0` pages a human, `standard` goes to the portal queue only):
 
@@ -124,12 +112,10 @@ When the client will read or comment on the plan, add the deck after the JSON, i
 
 | Mistake | Fix |
 |---|---|
-| Marking everything P0 | Cap at about 4. Sign-in, sign-out and the APIs are P0. Work that can be finished later is P1, even when it is most of the daily work |
+| Marking everything P0 | Cap at about 4; rank by impact and workaround |
 | Recommending robot checks on a standard plan as included | Tag `min_plan: premium` and list as an upsell |
 | Monitoring only the home page | Map each essential task to a check |
-| Writing the recommendation as the plan they already bought | Say we recommend it. They have not chosen until they say so |
-| Leading with 24x7 for an office-hours product | Recommend Priority, and name Premium as the step up |
-| Leaving backups as a footnote | Show that the job succeeded, the copy is fresh, and a restore was tested |
+| Writing a recommendation as the plan they already bought | On the deck, say we recommend it. They have not chosen until they say so |
 | Sending only the written plan when the client will read it | Also make the deck, and send comments to the document |
 | Inventing a visual style, or showing only the recommended plan | Branding from the revido-app repo, and every plan from sla.revido.co |
 | A health endpoint that reveals internals | Secret header, dependency pass/fail only |

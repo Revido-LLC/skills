@@ -30,7 +30,6 @@
 - [ ] A robot check running for each essential task (premium and 24x7)
 - [ ] Heartbeat pings in every scheduled job (priority and above)
 - [ ] Error tracking installed, personal data scrubbed
-- [ ] Backup job watched, copy fresh, and a restore tested
 - [ ] Tested rollback and a linked runbook
 - [ ] Contact groups, phone numbers and Slack channel set up
 
