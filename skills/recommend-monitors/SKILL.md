@@ -1,6 +1,6 @@
 ---
 name: recommend-monitors
-description: Use when an app is being finished, handed over or put under a support plan, or when asked what to monitor, which alerts should page someone, or what priority a monitor deserves. Also when adding health checks, heartbeats, uptime checks or error alerts to an app.
+description: Use when an app is being finished, handed over or put under a support plan, or when asked what to monitor, which alerts should page someone, or what priority a monitor deserves. Also when adding health checks, heartbeats, uptime checks or error alerts, or when a monitoring plan is going to a client or being turned into slides.
 ---
 
 # Recommend monitors
@@ -27,7 +27,7 @@ Not for: building dashboards or log pipelines, responding to a live incident, wr
 2. **Collect what the scan can't tell you:** client, project name, project code, support plan (standard, priority, premium, 24x7), the 2-3 essential tasks agreed at onboarding, production URLs. Look in the Revido portal and the repo before asking. Ask once, together.
 3. **Pick checks** from the table below.
 4. **Assign priorities** with the rules below.
-5. **Write the plan** in the output format, then stop and wait for approval.
+5. **Write the plan** in the output format. When the client will read it, also write the deck in the same pass. Then stop and wait for approval. Do not create monitors.
 
 If the plan is unknown, do not guess. Recommend the full set and tag every monitor with the lowest plan that includes it (`min_plan`), so the reader can cut down to what was bought.
 
@@ -83,6 +83,8 @@ Write the plan in this order. [assets/plan-template.md](assets/plan-template.md)
 
 Then end with one fenced `json` block named `monitor-plan` that follows [assets/monitor-plan.schema.json](assets/monitor-plan.schema.json). Humans approve the table; the portal reads the block. Both must say the same thing. Monitor names follow `CLIENT – Project – Check`.
 
+When the client will read or comment on the plan, add the deck after the JSON, in the same pass, without being asked. It must not contradict the JSON. Rules: [references/client-deck.md](references/client-deck.md). An internal "what should we monitor" for the team, where the plan is already bought, stops after the JSON.
+
 ```json
 {
   "schema_version": "1",
@@ -113,6 +115,9 @@ Then end with one fenced `json` block named `monitor-plan` that follows [assets/
 | Marking everything P0 | Cap at about 4; rank by impact and workaround |
 | Recommending robot checks on a standard plan as included | Tag `min_plan: premium` and list as an upsell |
 | Monitoring only the home page | Map each essential task to a check |
+| Writing a recommendation as the plan they already bought | On the deck, say we recommend it. They have not chosen until they say so |
+| Sending only the written plan when the client will read it | Also make the deck, and send comments to the document |
+| Inventing a visual style, or showing only the recommended plan | Branding from the revido-app repo, and every plan from sla.revido.co |
 | A health endpoint that reveals internals | Secret header, dependency pass/fail only |
 | Heartbeat pinged at job start | Ping on success, at the end |
 | Table and JSON disagree | Generate the table from the JSON |

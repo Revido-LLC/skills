@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-{One or two lines: what this plan covers and what it does not.}
+{One or two lines: what this plan covers and what it does not. If they have not agreed a plan, say which one we recommend and that they have not chosen yet.}
 
 ## 2. Monitors
 

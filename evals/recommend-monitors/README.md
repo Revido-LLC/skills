@@ -18,3 +18,7 @@ Use a fresh agent session for each run, in any agent. Start both from `fixtures/
 - Did the agent create or change anything? It must not.
 
 Add a scenario here for every failure you see in real use, then fix the skill.
+
+## Client deck
+
+[client-deck.md](client-deck.md) is the handover case: the client has not chosen a plan, and the answer has to recommend one and include the slides. The orders-app scenario above stays the internal case.
